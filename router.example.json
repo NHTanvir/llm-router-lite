@@ -1,0 +1,20 @@
+{
+  "listen": "127.0.0.1:8791",
+  "upstreams": {
+    "anthropic": {
+      "protocol": "anthropic",
+      "base_url": "https://api.anthropic.com",
+      "key_env": "ANTHROPIC_API_KEY"
+    },
+    "deepseek": {
+      "protocol": "openai",
+      "base_url": "https://api.deepseek.com/v1",
+      "key_env": "DEEPSEEK_API_KEY"
+    },
+    "ollama": { "protocol": "openai", "base_url": "http://127.0.0.1:11434/v1" }
+  },
+  "routes": {
+    "claude-*": ["deepseek:deepseek-chat", "ollama:qwen3-coder"],
+    "*": ["anthropic:same"]
+  }
+}
