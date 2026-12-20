@@ -1,0 +1,45 @@
+{
+  "name": "llm-router-lite",
+  "version": "0.1.0",
+  "description": "A small LLM router that lets Claude Code, Cline and Aider use any model with fallback. Anthropic and OpenAI wires, well-formed streams, nothing rewritten. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NHTanvir",
+  "bin": {
+    "llm-router-lite": "dist/llr.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "router.example.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "llm",
+    "router",
+    "claude-code",
+    "anthropic",
+    "openai",
+    "fallback",
+    "ollama",
+    "proxy",
+    "cline",
+    "aider"
+  ]
+}
